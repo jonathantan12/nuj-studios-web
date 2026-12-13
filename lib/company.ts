@@ -18,9 +18,9 @@ export const HOW_WE_OPERATE: CompanyPoint[] = [
       "Every system we hand over is designed so your own team can actually operate it, not just admire it from a distance.",
   },
   {
-    title: "Accountable month to month",
+    title: "Accountable every month",
     description:
-      "We charge a simple monthly fee for maintenance and service, collected month to month, with no lock-in period. You only keep paying if you're happy with the work.",
+      "You get a month-end report and a plan for the next month. The website package runs on a 6-month contract so there is enough data to judge the results.",
   },
   {
     title: "We only sell what you need",
@@ -54,7 +54,7 @@ export const WHY_HIRE_US: CompanyPoint[] = [
   {
     title: "Founder-led, always",
     description:
-      "I personally manage your account. Not an account manager, not a handoff to junior staff, not a rotating point of contact.",
+      "I personally manage your account, so you have one dedicated point of contact with no handoff to junior staff.",
   },
   {
     title: "Pay for work, not a seat",

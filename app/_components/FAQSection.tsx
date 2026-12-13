@@ -22,10 +22,10 @@ export default function FAQSection({
 
   return (
     <section className="faq">
-      <div className="section-head reveal">
+      <div className="section-head">
         <h2>{title}</h2>
       </div>
-      <div className="faq-list reveal">
+      <div className="faq-list">
         {faqs.map((faq) => (
           <details key={faq.question} className="faq-item">
             <summary>{faq.question}</summary>

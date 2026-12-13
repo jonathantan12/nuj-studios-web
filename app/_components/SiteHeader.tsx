@@ -45,7 +45,7 @@ export default function SiteHeader() {
   }, [open, openMenu]);
 
   useEffect(() => {
-    const mql = window.matchMedia("(min-width: 761px)");
+    const mql = window.matchMedia("(min-width: 1041px)");
     const onChange = () => {
       setOpen(false);
       setOpenMobileGroup(null);
@@ -70,6 +70,8 @@ export default function SiteHeader() {
     setOpenMobileGroup((cur) => (cur === key ? null : key));
 
   return (
+    <>
+    {open && <div className="nav-scrim" aria-hidden="true" onClick={() => setOpen(false)} />}
     <header className="nav">
       <div className="nav-inner">
         <Link className="logo" href="/">
@@ -80,7 +82,7 @@ export default function SiteHeader() {
           <NavDropdown
             label="Services"
             items={SERVICE_ITEMS}
-            viewAll={{ href: "/services", label: "View all services →" }}
+            viewAll={{ href: "/services", label: "View all services" }}
             isOpen={openMenu === "services"}
             onToggle={() => toggleMenu("services")}
             onSelect={() => setOpenMenu(null)}
@@ -88,7 +90,7 @@ export default function SiteHeader() {
           <NavDropdown
             label="Case Studies"
             items={CASE_STUDY_ITEMS}
-            viewAll={{ href: "/case-studies", label: "View all case studies →" }}
+            viewAll={{ href: "/case-studies", label: "View all case studies" }}
             isOpen={openMenu === "case-studies"}
             onToggle={() => toggleMenu("case-studies")}
             onSelect={() => setOpenMenu(null)}
@@ -96,7 +98,7 @@ export default function SiteHeader() {
           <NavDropdown
             label="Resources"
             items={RESOURCE_ITEMS}
-            viewAll={{ href: "/resources", label: "Browse all resources →" }}
+            viewAll={{ href: "/resources", label: "Browse all resources" }}
             isOpen={openMenu === "resources"}
             onToggle={() => toggleMenu("resources")}
             onSelect={() => setOpenMenu(null)}
@@ -152,7 +154,7 @@ export default function SiteHeader() {
             <NavMobileAccordion
               label="Services"
               items={SERVICE_ITEMS}
-              viewAll={{ href: "/services", label: "View all services →" }}
+              viewAll={{ href: "/services", label: "View all services" }}
               isOpen={openMobileGroup === "services"}
               onToggle={() => toggleMobileGroup("services")}
               onSelect={() => setOpen(false)}
@@ -160,7 +162,7 @@ export default function SiteHeader() {
             <NavMobileAccordion
               label="Case Studies"
               items={CASE_STUDY_ITEMS}
-              viewAll={{ href: "/case-studies", label: "View all case studies →" }}
+              viewAll={{ href: "/case-studies", label: "View all case studies" }}
               isOpen={openMobileGroup === "case-studies"}
               onToggle={() => toggleMobileGroup("case-studies")}
               onSelect={() => setOpen(false)}
@@ -168,7 +170,7 @@ export default function SiteHeader() {
             <NavMobileAccordion
               label="Resources"
               items={RESOURCE_ITEMS}
-              viewAll={{ href: "/resources", label: "Browse all resources →" }}
+              viewAll={{ href: "/resources", label: "Browse all resources" }}
               isOpen={openMobileGroup === "resources"}
               onToggle={() => toggleMobileGroup("resources")}
               onSelect={() => setOpen(false)}
@@ -187,10 +189,11 @@ export default function SiteHeader() {
             rel="noopener noreferrer"
             onClick={() => setOpen(false)}
           >
-            Book a call →
+            Book a call
           </a>
         </div>
       </div>
     </header>
+    </>
   );
 }

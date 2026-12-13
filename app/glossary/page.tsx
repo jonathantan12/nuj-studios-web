@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/glossary" },
-  openGraph: {
+  openGraph: { images: ["/og.png"],
     title: `${TITLE} | nuj studios`,
     description: DESCRIPTION,
     url: "/glossary",
@@ -45,13 +45,12 @@ export default function GlossaryPage() {
         ]}
       />
       <PageHero
-        eyebrow="GLOSSARY"
         title="SEO and AI search terms, in plain English."
         intro="Reference definitions for the terms we use across our services and blog. No jargon left unexplained."
       />
 
       <section>
-        <dl className="glossary-list reveal">
+        <dl className="glossary-list">
           {GLOSSARY_TERMS.map((item) => (
             <div key={item.term} className="glossary-item">
               <dt className="glossary-term">{item.term}</dt>
@@ -62,11 +61,11 @@ export default function GlossaryPage() {
       </section>
 
       <section className="cta-band">
-        <div className="reveal">
+        <div>
           <h2>Want this handled instead of DIY?</h2>
           <p>We build these fundamentals into every project by default.</p>
           <Link className="btn btn-dark" href="/services/seo">
-            See our SEO service →
+            See our SEO service
           </Link>
         </div>
       </section>

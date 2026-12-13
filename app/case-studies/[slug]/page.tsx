@@ -29,7 +29,7 @@ export async function generateMetadata({
     title,
     description: study.summary,
     alternates: { canonical: `/case-studies/${study.slug}` },
-    openGraph: {
+    openGraph: { images: ["/og.png"],
       title: `${title} | nuj studios`,
       description: study.summary,
       url: `/case-studies/${study.slug}`,
@@ -71,7 +71,7 @@ export default async function CaseStudyDetailPage({
           { label: study.title },
         ]}
       />
-      <PageHero eyebrow={study.industry} title={study.title} intro={study.summary}>
+      <PageHero title={study.title} intro={study.summary}>
         {study.kind === "internal" ? (
           <p className="notice mono">
             Real build: this is a genuine, in-house project we&apos;ve shipped, described
@@ -90,7 +90,7 @@ export default async function CaseStudyDetailPage({
         {study.content ? (
           <ArticleBody blocks={study.content} />
         ) : (
-          <div className="prose reveal">
+          <div className="prose">
             <h2>The challenge</h2>
             <p>{study.challenge}</p>
             <h2>Our approach</h2>
@@ -107,13 +107,10 @@ export default async function CaseStudyDetailPage({
 
       {relatedServices.length > 0 && (
         <section className="process">
-          <div className="section-head reveal">
-            <span className="eyebrow mono">
-              <span className="dot"></span>RELATED SERVICES
-            </span>
+          <div className="section-head">
             <h2>Services used in this project</h2>
           </div>
-          <div className="card-grid reveal">
+          <div className="card-grid">
             {relatedServices.map((service) => (
               <Link key={service!.slug} href={`/services/${service!.slug}`} className="card">
                 <h3>{service!.name}</h3>
@@ -126,13 +123,10 @@ export default async function CaseStudyDetailPage({
 
       {otherStudies.length > 0 && (
         <section>
-          <div className="section-head reveal">
-            <span className="eyebrow mono">
-              <span className="dot"></span>MORE CASE STUDIES
-            </span>
+          <div className="section-head">
             <h2>Other sample projects</h2>
           </div>
-          <div className="card-grid reveal">
+          <div className="card-grid">
             {otherStudies.map((s) => (
               <Link key={s.slug} href={`/case-studies/${s.slug}`} className="card">
                 <div className="card-meta">
@@ -147,11 +141,11 @@ export default async function CaseStudyDetailPage({
       )}
 
       <section className="cta-band">
-        <div className="reveal">
+        <div>
           <h2>Have a similar project in mind?</h2>
           <p>Tell us what you&apos;re working with, and we&apos;ll scope it on the first call.</p>
           <a className="btn btn-dark" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
-            Book a call →
+            Book a call
           </a>
         </div>
       </section>

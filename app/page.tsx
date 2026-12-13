@@ -1,72 +1,66 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import DeployConsole from "./_components/DeployConsole";
+import HeroArt from "./_components/HeroArt";
+import ServiceIcon from "./_components/ServiceIcon";
+import FAQSection from "./_components/FAQSection";
+import { HOME_FAQS } from "@/lib/faqs";
 import { SERVICES } from "@/lib/services";
+import { PRICING } from "@/lib/pricing";
 import { WHATSAPP_URL } from "@/lib/site-config";
+
+export const metadata: Metadata = {
+  title: { absolute: "Website Design, SEO & AI SEO Singapore | nuj studios" },
+  description:
+    "Websites that bring in enquiries for Singapore SMEs. SEO and AI SEO, S$900 setup and S$250 a month with hosting, blog posts and reporting. Book a call.",
+};
 
 export default function Home() {
   return (
     <main id="top">
       <section className="hero">
         <div className="hero-inner">
-          <span className="eyebrow mono">
-            <span className="dot"></span>AI SOLUTIONS FOR SINGAPORE SMES
-          </span>
-          <h1>AI-powered systems your business actually runs on.</h1>
+          <h1>
+            Get found on <span className="accent">Google</span> and{" "}
+            <span className="accent">AI search</span>.
+          </h1>
           <p className="hero-sub">
-            A boutique, in-house team in Singapore since 2023. Custom AI solutions, website
-            development, content management, Google SEO and digital solutions consulting, all
-            handled by one accountable team.
+            nuj studios builds websites that bring in enquiries, then runs the SEO and AI SEO every
+            month. One in-house Singapore team, since 2023.
           </p>
           <div className="hero-ctas">
             <a className="btn btn-dark" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
-              Book a call →
+              Book a call
             </a>
-            <a className="btn btn-outline" href="#process">
-              See how we work
-            </a>
+            <Link className="btn btn-outline" href="/pricing">
+              See pricing
+            </Link>
           </div>
         </div>
-
-        <div className="console-shell">
-          <div className="console">
-            <div className="console-head">
-              <div className="console-dots">
-                <span></span>
-                <span></span>
-                <span></span>
-              </div>
-              <span className="mono console-title">deploy.log</span>
-            </div>
-            <DeployConsole />
-          </div>
-        </div>
+        <HeroArt />
       </section>
 
       <section className="capabilities">
-        <div className="cap-inner reveal">
+        <div className="cap-inner">
           <div className="cap">
-            <span className="mono">{"// ai first"}</span>
+            <span className="mono">AI first</span>
             <p>We find where AI genuinely helps your business, before we build anything.</p>
           </div>
           <div className="cap">
-            <span className="mono">{"// ownership"}</span>
+            <span className="mono">Built in-house</span>
             <p>Every system, AI workflow and line of code handled in-house.</p>
           </div>
           <div className="cap">
-            <span className="mono">{"// scope"}</span>
+            <span className="mono">One team</span>
             <p>AI, web, content, SEO and automation, under one team.</p>
           </div>
         </div>
       </section>
 
       <section id="why-us">
-        <div className="section-head reveal">
-          <span className="eyebrow mono">
-            <span className="dot"></span>WHO WE ARE
-          </span>
-          <h2>One in-house team. Six ways we help you grow.</h2>
+        <div className="section-head">
+          <h2>One in-house team to help you grow.</h2>
         </div>
-        <div className="prose reveal">
+        <div className="prose">
           <p>
             Most SMEs are priced out of proper AI and digital work, or sold tools nobody on their
             team understands. nuj studios has been the in-house alternative for Singapore SMEs
@@ -88,43 +82,38 @@ export default function Home() {
               actually needs, not the biggest package we can sell.
             </li>
             <li>
-              <strong>No lock-in.</strong> Simple monthly fees, and you only keep paying if
-              you&apos;re happy with the work.
+              <strong>Clear pricing.</strong> S$900 setup and S$250 a month for the website package,
+              with a month-end report so you can see what you are paying for.
             </li>
           </ul>
         </div>
       </section>
 
       <section id="services">
-        <div className="section-head reveal">
-          <span className="eyebrow mono">
-            <span className="dot"></span>WHAT WE DO
-          </span>
+        <div className="section-head">
           <h2>AI, web, content and SEO. One accountable team.</h2>
         </div>
-        <div className="service-grid reveal">
+        <div className="service-grid">
           {SERVICES.map((service) => (
             <Link key={service.slug} className="service-card" href={`/services/${service.slug}`}>
+              <ServiceIcon slug={service.slug} />
               <h3>{service.name}</h3>
               <p>{service.short}</p>
             </Link>
           ))}
         </div>
-        <div className="section-cta reveal">
+        <div className="section-cta">
           <Link className="btn btn-outline" href="/services">
-            Explore all services →
+            Explore all services
           </Link>
         </div>
       </section>
 
       <section className="process" id="process">
-        <div className="section-head reveal">
-          <span className="eyebrow mono">
-            <span className="dot"></span>HOW WE WORK
-          </span>
+        <div className="section-head">
           <h2>From scope call to a system you own.</h2>
         </div>
-        <ol className="process-list reveal">
+        <ol className="process-list">
           <li>
             <span className="mono step">01</span>
             <div>
@@ -150,36 +139,78 @@ export default function Home() {
             <span className="mono step">04</span>
             <div>
               <h3>Ongoing management</h3>
-              <p>We keep it running: content, Google SEO and AI automation, managed month to month.</p>
+              <p>We keep it running: content and Google SEO, with a report at the end of each month.</p>
             </div>
           </li>
         </ol>
       </section>
 
+      <section id="pricing">
+        <div className="section-head">
+          <h2>A website that brings in enquiries.</h2>
+          <p>Built once, then run for you every month.</p>
+        </div>
+        <div className="card-grid card-grid-2">
+          <div className="card">
+            <h3>{PRICING.setup.display} setup</h3>
+            <p>Up to 10 pages plus a blog, enquiry form, WhatsApp button and search basics.</p>
+          </div>
+          <div className="card">
+            <h3>{PRICING.monthly.display}</h3>
+            <p>Domain, hosting, 3 blog posts a week, SEO, AI SEO and a month-end report.</p>
+          </div>
+        </div>
+        <div className="section-cta">
+          <Link className="btn btn-outline" href="/pricing">
+            See what is included
+          </Link>
+        </div>
+      </section>
+
       <section id="proof">
-        <div className="section-head reveal">
-          <span className="eyebrow mono">
-            <span className="dot"></span>PROOF OF WORK
-          </span>
+        <div className="section-head">
           <h2>See how it comes together.</h2>
           <p>
             Illustrative case studies showing how we approach AI, web, content and automation
             projects for Singapore SMEs.
           </p>
         </div>
-        <div className="section-cta reveal">
+        <div className="section-cta">
           <Link className="btn btn-outline" href="/case-studies">
-            View case studies →
+            View case studies
           </Link>
         </div>
       </section>
 
+      <section className="band">
+        <div className="section-head">
+          <h2>What a website needs to bring in enquiries</h2>
+          <p>We build for all three, then check the numbers each month.</p>
+        </div>
+        <div className="card-grid">
+          <div className="card">
+            <h3>Be found</h3>
+            <p>Pages that match what buyers search for, a complete Google Business Profile and clear answers AI tools can read.</p>
+          </div>
+          <div className="card">
+            <h3>Be trusted</h3>
+            <p>Real photos, plain prices or price factors, and honest answers to the questions people hesitate over.</p>
+          </div>
+          <div className="card">
+            <h3>Be easy to contact</h3>
+            <p>WhatsApp, call and form buttons on every page, and a reply while the person is still interested.</p>
+          </div>
+        </div>
+      </section>
+
+      <FAQSection faqs={HOME_FAQS} />
+
       <section className="cta-band" id="contact">
-        <div className="reveal">
+        <div>
           <h2>Let&apos;s build the system your business runs on.</h2>
           <p>No outsourcing, no handoffs. Talk directly to the team that builds it.</p>
           <a className="btn btn-dark" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
-            Book a call →
+            Book a call
           </a>
         </div>
       </section>

@@ -28,7 +28,7 @@ export async function generateMetadata({
     title: post.seoTitle ? { absolute: post.seoTitle } : title,
     description: post.description,
     alternates: { canonical: `/blog/${post.slug}` },
-    openGraph: {
+    openGraph: { images: ["/og.png"],
       title,
       description: post.description,
       url: `/blog/${post.slug}`,
@@ -103,10 +103,6 @@ export default async function BlogPostPage({
       <article>
         <header className="page-hero">
           <div className="page-hero-inner">
-            <span className="eyebrow mono">
-              <span className="dot"></span>
-              {post.category}
-            </span>
             <h1>{post.title}</h1>
             <p className="page-hero-intro">{post.description}</p>
             <p className="page-hero-meta mono">

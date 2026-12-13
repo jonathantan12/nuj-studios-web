@@ -1,3 +1,5 @@
+import { PRICING } from "./pricing";
+
 export type Service = {
   slug: string;
   name: string;
@@ -11,6 +13,8 @@ export type Service = {
     monthlyIncludes: string[];
     notes: string[];
   };
+  /** How an engagement runs, in order. */
+  process?: { title: string; description: string }[];
   /** SEO-optimized overrides. Falls back to `name` / `summary` if omitted. */
   metaTitle?: string;
   metaDescription?: string;
@@ -27,6 +31,9 @@ export const SERVICES: Service[] = [
   {
     slug: "ai-automation",
     name: "AI Solutions & Automation",
+    metaTitle: "AI Automation Services Singapore",
+    metaDescription:
+      "Custom AI automation for Singapore SMEs: lead follow-up, CRM, invoicing and scheduling agents wired into the tools you already use. Book a call.",
     short:
       "Custom AI solutions: agents for CRM, invoicing, scheduling and lead generation, wired into how your business already runs.",
     summary:
@@ -38,6 +45,12 @@ export const SERVICES: Service[] = [
         "We're also not reflexively reaching for the biggest, most expensive model for every problem. A lot of what actually works well in production is a traditional machine learning model, for forecasting, classification, or anomaly detection, doing the part of the job it's genuinely better and cheaper at, paired with an LLM only where language understanding is actually the bottleneck. That combination is usually what keeps a solution efficient, effective, and low-cost, instead of over-engineered for the sake of using the newest thing.",
       ],
     },
+    process: [
+      { title: "Map the work", description: "We look at the repetitive tasks your team does and how often they happen." },
+      { title: "Pick one", description: "We start with a task where the time saved is easy to see." },
+      { title: "Build and test", description: "We wire it into your existing tools and test it on real cases before it goes live." },
+      { title: "Hand over and monitor", description: "Your team gets simple documentation, and we adjust as your workflow changes." },
+    ],
     deliverables: [
       "A working session to find where AI genuinely helps your business, not where it's just trendy",
       "AI agents that take real actions, for lead qualification, FAQ handling, or internal operations, not chatbots that just describe what they'd do",
@@ -79,7 +92,7 @@ export const SERVICES: Service[] = [
       "Fast, accessible, conversion-focused websites built on modern infrastructure. Designed, coded and shipped by the same in-house team that maintains them.",
     metaTitle: "Website Development Singapore for SMEs",
     metaDescription:
-      "Website development for Singapore SMEs from S$800, plus S$50/month hosting and maintenance. Fast, SEO-ready sites built and managed in-house, no lock-in.",
+      "Website development for Singapore SMEs: S$900 setup and S$250/month with domain, hosting, blog posts, SEO and reporting. Built and managed in-house.",
     context: {
       heading: "Why website development matters for a Singapore SME",
       body: [
@@ -122,7 +135,7 @@ export const SERVICES: Service[] = [
       {
         question: "Do I need to sign a long-term contract?",
         answer:
-          "No. It's a one-time S$800 setup fee, then S$50 a month with no lock-in. Cancel any time, and we'll help transfer your domain and website back to you.",
+          "Yes, the monthly plan is a 6-month contract, so we can review performance over the 6 months. Setup is a one-time S$900, then S$250 a month. You own your domain and content.",
       },
       {
         question: "I already have a website or developer. Can you take over?",
@@ -131,26 +144,44 @@ export const SERVICES: Service[] = [
       },
     ],
     pricing: {
-      setupFee: { amount: 800, display: "S$800" },
-      monthly: { amount: 50, display: "S$50/month" },
-      monthlyIncludes: [
-        "Hosting",
-        "Your .com domain name, registered and renewed for you",
-        "Web maintenance, so everything keeps running smoothly",
-      ],
-      notes: [
-        "Need something extra, like a heatmap or user tracking? Add-on services are priced separately.",
-        "No lock-in. Cancel any time if you're not happy, and we'll help transfer your domain and website back to you.",
-      ],
+      setupFee: { amount: PRICING.setup.amount, display: PRICING.setup.display },
+      monthly: { amount: PRICING.monthly.amount, display: PRICING.monthly.display },
+      monthlyIncludes: PRICING.monthlyIncludes,
+      notes: PRICING.notes,
     },
+    process: [
+      { title: "Scope call", description: "We learn what you sell, who buys it and what a good enquiry looks like for you." },
+      { title: "Plan the pages", description: "We agree the page list and the search terms each page should answer." },
+      { title: "Build and write", description: "We design the site and write the pages from your photos and business facts." },
+      { title: "Review and launch", description: "You review, we make one round of revisions, then connect the domain, Search Console and Analytics." },
+      { title: "Run it monthly", description: "Blog posts, fixes, search updates and a report at month end." },
+    ],
   },
   {
     slug: "content-marketing",
     name: "Content Marketing & Management",
+    metaTitle: "Content Marketing Services Singapore",
+    metaDescription:
+      "Content marketing for Singapore SMEs: blog posts, social content and newsletters planned, written and published for you. Book a call.",
     short:
       "Content management for blogs, social media and email newsletters, produced through automated content pipelines your team doesn't have to run.",
     summary:
       "Content management and editorial systems that keep your brand publishing consistently: blog posts, social content and newsletters produced through a repeatable pipeline, not one-off freelance briefs.",
+    context: {
+      heading: "Why consistent content matters",
+      body: [
+        "Customers usually have questions before they contact anyone: what it costs, how long it takes, what can go wrong. A business that answers those questions clearly on its own site has a chance to be found while the customer is still deciding.",
+        "The hard part is keeping it up. Most small teams publish a few posts, get busy with customers, and stop. We plan the topics, draft, check the facts with you and publish, so it carries on when you are busy.",
+        "Good content is specific to your business. We write from your services, your customers' real questions and the areas you serve, not from generic templates.",
+      ],
+    },
+    process: [
+      { title: "Learn your business", description: "Your services, customers, common questions and the way you talk." },
+      { title: "Build the calendar", description: "Topics mapped to what buyers search for, agreed with you before writing." },
+      { title: "Write and check", description: "Drafts are checked for accuracy, and you can correct anything about your business." },
+      { title: "Publish and reuse", description: "Posts go live, then are adapted for social media and newsletters where agreed." },
+      { title: "Review", description: "We look at traffic and enquiries and adjust the next round of topics." },
+    ],
     deliverables: [
       "An editorial calendar aligned to your services and target audience",
       "Blog posts written and published on a consistent, agreed cadence",
@@ -174,15 +205,43 @@ export const SERVICES: Service[] = [
         answer:
           "Yes. Every engagement starts with learning how you already talk to customers, so the content sounds like you, not like a generic agency template.",
       },
+      {
+        question: "What do you need from us?",
+        answer:
+          "A short call to start, photos of your work where you have them, and someone to answer factual questions. We handle the planning, writing and publishing.",
+      },
+      {
+        question: "Is blog content included with the website package?",
+        answer:
+          "Yes. The monthly website plan includes 3 blog posts a week. Social media management is quoted separately.",
+      },
     ],
   },
   {
     slug: "seo",
-    name: "Google SEO Optimization",
+    name: "SEO & AI SEO",
+    metaTitle: "SEO and AI SEO Services Singapore",
+    metaDescription:
+      "SEO and AI SEO for Singapore SMEs: audits, keywords, on-page fixes and structured data, so you can be found on Google and in AI answers. Book a call.",
     short:
       "Technical audits, keyword strategy and on-page work that gets your site found on Google, not just built.",
     summary:
       "Technical SEO, keyword strategy, on-page optimization and structured data, built for Google search and AI answer engines alike.",
+    context: {
+      heading: "Being found on Google and in AI answers",
+      body: [
+        "Search visibility starts with basics that are easy to miss: pages Google can crawl, a clear title and heading on each one, a site that works on a phone, and content that answers what people actually search for.",
+        "AI answer tools draw on the same foundations. Clear answers near the top of a page, consistent business details and structured data make it easier for them to understand what you do. No one controls what they say, so we check monthly and report what we see.",
+        "For local businesses, your Google Business Profile matters too: correct categories, hours, photos and service areas.",
+      ],
+    },
+    process: [
+      { title: "Audit", description: "Crawlability, speed, page titles, content gaps and how you currently appear in search." },
+      { title: "Prioritise", description: "A short list of fixes, ordered by likely impact and effort." },
+      { title: "Fix", description: "Technical and on-page changes, structured data and internal links." },
+      { title: "Publish", description: "New pages and posts for the searches you are missing." },
+      { title: "Report", description: "Clicks, impressions, search terms and enquiries each month, with the next steps." },
+    ],
     deliverables: [
       "A technical SEO audit covering crawlability, site speed and indexation issues",
       "Keyword strategy mapped to real buyer intent, not just search volume",
@@ -205,6 +264,16 @@ export const SERVICES: Service[] = [
         question: "Do you also write the content, or just optimize what exists?",
         answer:
           "Both. Google SEO and content management are usually bundled, since the two feed each other directly.",
+      },
+      {
+        question: "Can you guarantee a first-page ranking?",
+        answer:
+          "No. Nobody can honestly guarantee rankings. We will try our best to monitor your traffic and performance, and we show you the numbers.",
+      },
+      {
+        question: "What is AI SEO?",
+        answer:
+          "Work that helps AI answer tools understand and cite your business: clear direct answers, structured data and consistent business details, on top of normal SEO.",
       },
     ],
   },

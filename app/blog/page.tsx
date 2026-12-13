@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/blog" },
-  openGraph: {
+  openGraph: { images: ["/og.png"],
     title: `${TITLE} | nuj studios`,
     description: DESCRIPTION,
     url: "/blog",
@@ -46,7 +46,6 @@ export default async function BlogIndexPage({
         ]}
       />
       <PageHero
-        eyebrow="INSIGHTS"
         title="Ideas for running a sharper digital operation."
         intro="Practical write-ups on web development, SEO, AI search and how we work with Singapore SMEs."
       />
@@ -74,7 +73,7 @@ export default async function BlogIndexPage({
         </nav>
 
         {filteredPosts.length > 0 ? (
-          <div className="card-grid reveal">
+          <div className="card-grid">
             {filteredPosts.map((post) => (
               <Link key={post.slug} href={`/blog/${post.slug}`} className="card">
                 <div className="card-meta">

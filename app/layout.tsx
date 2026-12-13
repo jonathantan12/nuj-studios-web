@@ -3,7 +3,6 @@ import { Space_Grotesk, Inter, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import SiteHeader from "./_components/SiteHeader";
 import Footer from "./_components/Footer";
-import ScrollReveal from "./_components/ScrollReveal";
 import WhatsAppButton from "./_components/WhatsAppButton";
 import { CONTACT_EMAIL, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site-config";
 
@@ -41,11 +40,12 @@ export const metadata: Metadata = {
     "Google SEO Singapore",
     "AI workflow automation Singapore",
     "website development Singapore",
+    "AI SEO Singapore",
     "content management Singapore",
   ],
   authors: [{ name: SITE_NAME }],
   creator: SITE_NAME,
-  openGraph: {
+  openGraph: { images: ["/og.png"],
     type: "website",
     locale: "en_SG",
     url: SITE_URL,
@@ -116,7 +116,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body>
-        <div className="topbar mono">Now booking Q3 project slots for Singapore SMEs</div>
+        <div className="topbar mono">Now booking project slots for Singapore SMEs</div>
 
         <SiteHeader />
 
@@ -125,8 +125,6 @@ export default function RootLayout({
         <Footer />
 
         <WhatsAppButton variant="float" />
-
-        <ScrollReveal />
 
         <script
           type="application/ld+json"

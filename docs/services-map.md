@@ -99,11 +99,11 @@ that maintains them afterward.
 - Launch support and post-launch fixes included in the handover
 
 **Pricing (published, use this in scoping calls):**
-- **S$800** one-time setup fee
-- **S$50/month** after that, covering hosting, the .com domain (we register
-  and renew it), and ongoing maintenance
-- Add-ons priced separately: e.g. heatmap or user session tracking
-- No lock-in: cancel any time, we help transfer the domain and site back
+- **S$900** one-time setup fee: up to 10 pages plus a blog
+- **S$250/month**, 6-month contract: domain, hosting, maintenance, 3 blog
+  posts a week, SEO, AI SEO, month-end report
+- Full list and add-ons: `lib/pricing.ts`
+- Client owns the domain and content; no ranking guarantees
 - Build platform: WordPress or custom code. Ask the client's preference
   first; otherwise recommend based on what the business actually needs
 - Positioning line: "cheaper than hiring an intern, built to an enterprise

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/work-with-us" },
-  openGraph: {
+  openGraph: { images: ["/og.png"],
     title: `${TITLE} | nuj studios`,
     description: DESCRIPTION,
     url: "/work-with-us",
@@ -27,29 +27,25 @@ export default function WorkWithUsPage() {
     <main>
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Work With Us" }]} />
       <PageHero
-        eyebrow="WORK WITH US"
         title="Let's build something worth paying for."
         intro="A boutique, in-house team helping Singapore SMEs with AI solutions, websites, content and SEO. Have a coffee chat with us. We'll get to know your business and figure out, honestly, where we can help."
       >
         <div className="hero-ctas">
           <a className="btn btn-dark" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
-            Book a coffee chat →
+            Book a coffee chat
           </a>
         </div>
       </PageHero>
 
       <section id="services">
-        <div className="section-head reveal">
-          <span className="eyebrow mono">
-            <span className="dot"></span>SERVICES PROVIDED
-          </span>
+        <div className="section-head">
           <h2>Everything under one roof.</h2>
           <p>
             One in-house team covers all of it, so nothing gets lost between vendors or
             handed off between departments.
           </p>
         </div>
-        <div className="service-grid reveal">
+        <div className="service-grid">
           {SERVICES.map((service) => (
             <Link key={service.slug} className="service-card" href={`/services/${service.slug}`}>
               <h3>{service.name}</h3>
@@ -60,17 +56,14 @@ export default function WorkWithUsPage() {
       </section>
 
       <section className="process">
-        <div className="section-head reveal">
-          <span className="eyebrow mono">
-            <span className="dot"></span>WHERE WE&apos;D START
-          </span>
+        <div className="section-head">
           <h2>We map your business before we pitch anything.</h2>
           <p>
             Every business is different, so we don&apos;t lead with a generic package. Here&apos;s
             what happens on the first coffee chat or call.
           </p>
         </div>
-        <ol className="process-list reveal">
+        <ol className="process-list">
           <li>
             <span className="mono step">01</span>
             <div>
@@ -102,13 +95,10 @@ export default function WorkWithUsPage() {
       </section>
 
       <section id="why-us">
-        <div className="section-head reveal">
-          <span className="eyebrow mono">
-            <span className="dot"></span>WHY HIRE US
-          </span>
+        <div className="section-head">
           <h2>Reasons SMEs choose to work with us.</h2>
         </div>
-        <ol className="process-list reveal">
+        <ol className="process-list">
           {WHY_HIRE_US.map((reason, i) => (
             <li key={reason.title}>
               <span className="mono step">{String(i + 1).padStart(2, "0")}</span>
@@ -122,14 +112,14 @@ export default function WorkWithUsPage() {
       </section>
 
       <section className="cta-band" id="contact">
-        <div className="reveal">
+        <div>
           <h2>Have a coffee chat with us.</h2>
           <p>
             Let us get to know your business and figure out, honestly, how we can help solve
             your problems. We aim to over deliver on value.
           </p>
           <a className="btn btn-dark" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
-            Book a coffee chat →
+            Book a coffee chat
           </a>
         </div>
       </section>

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/case-studies" },
-  openGraph: {
+  openGraph: { images: ["/og.png"],
     title: `${TITLE} | nuj studios`,
     description: DESCRIPTION,
     url: "/case-studies",
@@ -25,12 +25,11 @@ export default function CaseStudiesPage() {
     <main>
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Case Studies" }]} />
       <PageHero
-        eyebrow="PROOF OF WORK"
         title="How we approach real SME briefs."
         intro="Most of these are illustrative sample projects, not completed client engagements: a preview of how we'd approach briefs like these. A few are real, in-house builds, labeled as such. Ask us for references on a call."
       />
       <section>
-        <div className="card-grid reveal">
+        <div className="card-grid">
           {CASE_STUDIES.map((study) => (
             <Link key={study.slug} href={`/case-studies/${study.slug}`} className="card">
               <div className="card-meta">
@@ -41,6 +40,34 @@ export default function CaseStudiesPage() {
             </Link>
           ))}
         </div>
+      </section>
+      <section className="band">
+        <div className="section-head">
+          <h2>How to read these</h2>
+          <p>Illustrative projects show our thinking. They are not client results, and the pages say which is which.</p>
+        </div>
+        <div className="card-grid">
+          <div className="card">
+            <h3>The problem</h3>
+            <p>What the business is struggling with, in the owner&apos;s terms.</p>
+          </div>
+          <div className="card">
+            <h3>The approach</h3>
+            <p>What we would build or change, and why in that order.</p>
+          </div>
+          <div className="card">
+            <h3>What to measure</h3>
+            <p>The signals that would show it is working: enquiries, search visibility or time saved.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="cta-band">
+        <h2>Have a similar problem?</h2>
+        <p>Tell us what is not working, and see what the website package includes.</p>
+        <Link className="btn btn-dark" href="/pricing">
+          View pricing
+        </Link>
       </section>
     </main>
   );

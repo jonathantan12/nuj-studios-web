@@ -1,4 +1,4 @@
-export const SITE_URL = "https://nujstudios.com";
+export const SITE_URL = "https://www.nujstudios.com";
 export const SITE_NAME = "nuj studios";
 export const SITE_TAGLINE = "AI & Digital Solutions for Singapore SMEs";
 export const SITE_DESCRIPTION =
@@ -11,6 +11,7 @@ export const WHATSAPP_MESSAGE =
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
 
 export const NAV_LINKS = [
+  { href: "/pricing", label: "Pricing" },
   { href: "/about", label: "About" },
   { href: "/work-with-us", label: "Work With Us" },
   { href: "/contact", label: "Contact" },
@@ -46,7 +47,7 @@ export const FOOTER_LINKS = {
     { href: "/services/ai-automation", label: "AI Solutions & Automation" },
     { href: "/services/web-development", label: "Web Development" },
     { href: "/services/content-marketing", label: "Content Management" },
-    { href: "/services/seo", label: "Google SEO" },
+    { href: "/services/seo", label: "SEO & AI SEO" },
   ],
   resources: [
     { href: "/resources", label: "Resources" },

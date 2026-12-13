@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/faq" },
-  openGraph: {
+  openGraph: { images: ["/og.png"],
     title: `${TITLE} | nuj studios`,
     description: DESCRIPTION,
     url: "/faq",
@@ -32,7 +32,6 @@ export default function FAQPage() {
         ]}
       />
       <PageHero
-        eyebrow="FREQUENTLY ASKED QUESTIONS"
         title="Questions we get asked before a project starts."
         intro="General questions about working with us. For service-specific questions, check the FAQ on each service page."
       />
@@ -42,11 +41,11 @@ export default function FAQPage() {
       </section>
 
       <section className="cta-band">
-        <div className="reveal">
+        <div>
           <h2>Still have a question?</h2>
           <p>Ask us directly, no contact form queue.</p>
           <Link className="btn btn-dark" href="/contact">
-            Get in touch →
+            Get in touch
           </Link>
         </div>
       </section>

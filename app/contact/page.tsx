@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageHero from "../_components/PageHero";
 import Breadcrumbs from "../_components/Breadcrumbs";
+import FAQSection from "../_components/FAQSection";
 import WhatsAppButton from "../_components/WhatsAppButton";
 import { CONTACT_EMAIL, WHATSAPP_URL } from "@/lib/site-config";
 
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/contact" },
-  openGraph: {
+  openGraph: { images: ["/og.png"],
     title: `${TITLE} | nuj studios`,
     description: DESCRIPTION,
     url: "/contact",
@@ -25,20 +26,19 @@ export default function ContactPage() {
     <main>
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Contact" }]} />
       <PageHero
-        eyebrow="GET IN TOUCH"
         title="Let's talk about what you're building."
         intro="Singapore-based, working with SMEs across the island. Tell us what you're working with and we'll scope it honestly, even if that means telling you what you don't need."
       >
         <div className="hero-ctas">
           <a className="btn btn-dark" href={`mailto:${CONTACT_EMAIL}`}>
-            Email {CONTACT_EMAIL} →
+            Email {CONTACT_EMAIL}
           </a>
           <WhatsAppButton />
         </div>
       </PageHero>
 
       <section>
-        <div className="card-grid reveal">
+        <div className="card-grid">
           <div className="card">
             <h3>Email</h3>
             <p>
@@ -69,13 +69,10 @@ export default function ContactPage() {
       </section>
 
       <section className="process">
-        <div className="section-head reveal">
-          <span className="eyebrow mono">
-            <span className="dot"></span>WHAT HAPPENS NEXT
-          </span>
+        <div className="section-head">
           <h2>Three steps, no sales deck.</h2>
         </div>
-        <ol className="process-list reveal">
+        <ol className="process-list">
           <li>
             <span className="mono step">01</span>
             <div>
@@ -98,6 +95,31 @@ export default function ContactPage() {
             </div>
           </li>
         </ol>
+      </section>
+
+      <FAQSection
+        title="Before you message us"
+        faqs={[
+          { question: "Is the first call free?", answer: "Yes. It is a short conversation to understand your business, with no obligation." },
+          { question: "Do I need a brief prepared?", answer: "No. Knowing what you sell, who buys it and what is not working is enough." },
+          { question: "Can we talk on WhatsApp instead of a call?", answer: "Yes. Many enquiries start and are settled there." },
+          { question: "What happens after the call?", answer: "You get a clear proposal setting out what we would do and what it costs. You decide whether to go ahead." },
+        ]}
+      />
+
+      <section>
+        <div className="section-head">
+          <h2>Helpful to tell us</h2>
+          <p>Not required, but it makes the first call more useful.</p>
+        </div>
+        <div className="prose">
+          <ul>
+            <li>What your business does and who your customers are</li>
+            <li>Your current website or social media pages, if you have them</li>
+            <li>How enquiries reach you today, and what gets missed</li>
+            <li>What you want to be different in six months</li>
+          </ul>
+        </div>
       </section>
     </main>
   );
