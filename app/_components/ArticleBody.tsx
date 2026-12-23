@@ -48,6 +48,18 @@ export default function ArticleBody({ blocks }: { blocks: BlogBlock[] }) {
                 ))}
               </ol>
             );
+          case "flow":
+            return (
+              <ol key={i} className="flow">
+                {block.steps.map((step) => (
+                  <li key={step.label} className={step.status === "Tracked" ? "flow-step" : "flow-step flow-off"}>
+                    <strong>{step.label}</strong>
+                    <span>{step.detail}</span>
+                    <em>{step.status}</em>
+                  </li>
+                ))}
+              </ol>
+            );
           case "quote":
             return (
               <blockquote key={i}>

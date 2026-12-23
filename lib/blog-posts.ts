@@ -1,4 +1,5 @@
 import { CROSS_SITE_POSTS } from "./blog-posts-cross-site";
+import { FUNNEL_POSTS } from "./funnel-content";
 
 /** Inline pieces of a paragraph or list item. Plain strings still work everywhere. */
 export type InlineNode =
@@ -16,6 +17,7 @@ export type BlogBlock =
   | { type: "ul"; items: RichText[] }
   | { type: "ol"; items: RichText[] }
   | { type: "quote"; text: string; source?: string }
+  | { type: "flow"; steps: { label: string; detail: string; status: "Tracked" | "Not connected" }[] }
   | { type: "link"; text: string; href: string }
   | { type: "table"; headers: RichText[]; rows: RichText[][] }
   | { type: "faq"; items: { question: string; answer: RichText }[] };
@@ -2838,7 +2840,7 @@ const EXISTING_POSTS: BlogPost[] = [
 ];
 
 /** Every post, drafts included. Prefer the visibility-aware helpers below. */
-export const BLOG_POSTS: BlogPost[] = [...EXISTING_POSTS, ...CROSS_SITE_POSTS];
+export const BLOG_POSTS: BlogPost[] = [...EXISTING_POSTS, ...CROSS_SITE_POSTS, ...FUNNEL_POSTS];
 
 /** Drafts show only outside production. */
 export function isPostVisible(post: BlogPost): boolean {

@@ -18,6 +18,8 @@ export function blockToMarkdown(block: BlogBlock, headingLevel: number): string 
       return block.items.map((item) => `- ${richTextToMarkdown(item)}`).join("\n");
     case "ol":
       return block.items.map((item, i) => `${i + 1}. ${richTextToMarkdown(item)}`).join("\n");
+    case "flow":
+      return block.steps.map((s, i) => `${i + 1}. **${s.label}** (${s.status}): ${s.detail}`).join("\n");
     case "quote":
       return `> ${block.text}${block.source ? `\n>\n> — ${block.source}` : ""}`;
     case "link":

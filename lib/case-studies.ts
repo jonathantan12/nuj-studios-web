@@ -1,4 +1,5 @@
 import type { BlogBlock } from "./blog-posts";
+import { FUNNEL_CASE_STUDY } from "./funnel-content";
 
 export type CaseStudy = {
   slug: string;
@@ -32,6 +33,7 @@ export type CaseStudy = {
  * `kind: "internal"` are real, in-house builds, labeled as such.
  */
 export const CASE_STUDIES: CaseStudy[] = [
+  FUNNEL_CASE_STUDY,
   {
     slug: "fnb-multi-outlet-booking-system",
     title: "Unifying reservations across a multi-outlet F&B brand",
